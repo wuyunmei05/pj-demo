@@ -1,0 +1,525 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>产品臻选</title>
+    <style>
+        :root {
+            --primary-color: #007bff;
+            --secondary-color: #e3f2fd;
+            --accent-color: #ff5722;
+            --text-color: #333;
+            --bg-color: #f8fafc;
+            --card-bg: #fff;
+            --border-radius: 16px;
+            --shadow: 0 10px 30px rgba(0,0,0,0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 850px;
+            padding: 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .main-card {
+            background: var(--card-bg);
+            padding: 3rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            width: 100%;
+            text-align: center;
+            transition: opacity 0.3s ease;
+        }
+
+        /* 登录部分样式 */
+        #login-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #login-section h1 {
+            color: var(--text-color);
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        #login-section p {
+            color: #777;
+            margin-bottom: 2rem;
+        }
+
+        .input-group {
+            width: 100%;
+            max-width: 350px;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 16px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .login-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-top: 1rem;
+            width: 100%;
+            max-width: 350px;
+            transition: background 0.3s, transform 0.1s;
+        }
+
+        .login-btn:hover {
+            background-color: #0056b3;
+        }
+
+        .login-btn:active {
+            transform: translateY(1px);
+        }
+
+        /* 主内容部分样式 */
+        #main-section {
+            display: none;
+        }
+
+        .header-content {
+            margin-bottom: 2.5rem;
+        }
+
+        .welcome-header h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+            margin-top: 2rem;
+        }
+
+        .product-card {
+            background: #fafafa;
+            border: 1px solid #eee;
+            border-radius: 12px;
+            padding: 15px;
+            text-align: left;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            background-color: #eee;
+        }
+
+        .product-info h3 {
+            font-size: 1.2rem;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .selection-area {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #eee;
+        }
+
+        /* 下拉框自定义样式 */
+        .selection-area select {
+            padding: 10px 15px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            background-color: #fff;
+            font-size: 1rem;
+            color: #555;
+            cursor: pointer;
+            transition: border-color 0.3s;
+            /* 移出原生箭头并使用 CSS 自定义 */
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            background-image: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%23555" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>');
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            background-size: 1.1em;
+            padding-right: 35px;
+        }
+
+        .selection-area select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .count-badge {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 0.9rem;
+            padding: 8px 14px;
+            border-radius: 20px;
+            box-shadow: 0 2px 8px rgba(0,123,255,0.1);
+        }
+
+        .phone-row {
+            display: flex;
+            gap: 10px;
+            width: 100%;
+            max-width: 350px;
+            align-items: stretch;
+        }
+
+        .phone-row input {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .btn-secondary {
+            background: #fff;
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+            padding: 0 14px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            background: var(--secondary-color);
+        }
+
+        .btn-secondary:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        .hint-text {
+            font-size: 0.85rem;
+            color: #888;
+            margin-top: 0.35rem;
+            text-align: left;
+            max-width: 350px;
+        }
+
+        .error-text {
+            color: #c62828;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            max-width: 350px;
+        }
+
+        .quota-line {
+            font-size: 0.82rem;
+            color: #666;
+            margin-top: 6px;
+        }
+
+        .submit-bar {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #eee;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .submit-bar .login-btn {
+            margin-top: 0;
+        }
+
+        .env-hint {
+            font-size: 0.8rem;
+            color: #999;
+            max-width: 420px;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 600px) {
+            .main-card {
+                padding: 2rem 1.5rem;
+            }
+            #login-section h1 { font-size: 1.8rem; }
+            .product-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- 登录界面 (更现代的卡片式设计) -->
+        <div id="login-section" class="main-card">
+            <div class="header-content">
+                <h1>欢迎光临</h1>
+                <p>请使用手机号获取验证码登录（需先启动本地服务，勿用 file:// 打开本页）</p>
+            </div>
+            <div class="input-group">
+                <div class="phone-row">
+                    <input type="tel" id="phone" placeholder="11 位手机号" maxlength="11" inputmode="numeric" autocomplete="tel">
+                    <button type="button" class="btn-secondary" id="btn-send-code" onclick="sendCode()">获取验证码</button>
+                </div>
+                <p class="hint-text">验证码 5 分钟内有效，60 秒内仅能发送一次。</p>
+            </div>
+            <div class="input-group">
+                <input type="text" id="sms-code" placeholder="短信验证码" maxlength="6" inputmode="numeric" autocomplete="one-time-code">
+            </div>
+            <p class="error-text" id="login-error" style="display:none;"></p>
+            <button class="login-btn" type="button" onclick="verifyAndEnter()">验证并进入</button>
+        </div>
+
+        <!-- 主内容界面 -->
+        <div id="main-section" class="main-card">
+            <div class="header-content welcome-header">
+                <h2>产品选购</h2>
+                <p id="welcome-msg">臻选产品，精彩呈现</p>
+            </div>
+            
+            <div class="product-grid">
+                <!-- 产品 1 -->
+                <div class="product-card">
+                    <img src="image_0.png" alt="臻选产品1" id="img1">
+                    <div class="product-info">
+                        <h3>臻选产品 A</h3>
+                        <p class="quota-line" id="quota-line-1"></p>
+                        <div class="selection-area">
+                            <select id="select1" onchange="updateProduct(1)">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                            </select>
+                            <span id="count1" class="count-badge">已选: 0</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 产品 2 -->
+                <div class="product-card">
+                    <img src="image_1.png" alt="臻选产品2" id="img2">
+                    <div class="product-info">
+                        <h3>臻选产品 B</h3>
+                        <div class="selection-area">
+                            <select id="select2" onchange="updateProduct(2)">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                            </select>
+                            <span id="count2" class="count-badge">已选: 0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 产品 3 -->
+                <div class="product-card">
+                    <img src="image_2.png" alt="臻选产品3" id="img3">
+                    <div class="product-info">
+                        <h3>臻选产品 C</h3>
+                        <div class="selection-area">
+                            <select id="select3" onchange="updateProduct(3)">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                            </select>
+                            <span id="count3" class="count-badge">已选: 0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function login() {
+            const name = document.getElementById('username').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+
+            if (name && phone) {
+                // 淡出登录，淡入主内容
+                const loginSec = document.getElementById('login-section');
+                const mainSec = document.getElementById('main-section');
+                loginSec.style.opacity = '0';
+                setTimeout(() => {
+                    loginSec.style.display = 'none';
+                    mainSec.style.display = 'block';
+                    // 强制触发布局重绘，以便动画能执行 (虽然这里没写淡入动画，但为保持代码结构)
+                    // mainSec.style.opacity = '1';
+                    document.getElementById('welcome-msg').innerText = `你好，${name}！请从下方臻选产品中进行选择。`;
+                }, 300);
+            } else {
+                alert('请填写完整的姓名和电话才能继续');
+            }
+        }
+
+        // 产品选择下拉框更新逻辑
+        function updateProduct(id) {
+            // 获取下拉框选定值
+            const selectEl = document.getElementById(`select${id}`);
+            const selectedCount = selectEl.value;
+            
+            // 更新对应的数量显示徽章
+            const countSpan = document.getElementById(`count${id}`);
+            countSpan.innerText = `已选: ${selectedCount}`;
+            
+            // 根据数量动态更改徽章颜色 (如果需要更高级反馈)
+            if (selectedCount === "1") {
+                countSpan.style.backgroundColor = 'var(--accent-color)';
+                countSpan.style.color = 'white';
+                countSpan.style.boxShadow = '0 2px 10px rgba(255,87,34,0.1)';
+            } else {
+                countSpan.style.backgroundColor = 'var(--secondary-color)';
+                countSpan.style.color = 'var(--primary-color)';
+                countSpan.style.boxShadow = '0 2px 8px rgba(0,123,255,0.1)';
+            }
+        }
+    </script>
+    <script>
+        // 简单客户端与 Netlify 函数交互逻辑
+        let sessionToken = null;
+        let phoneForSession = null;
+
+        function showError(msg) {
+            const el = document.getElementById('login-error');
+            el.style.display = 'block';
+            el.innerText = msg;
+        }
+
+        function clearError() {
+            const el = document.getElementById('login-error');
+            el.style.display = 'none';
+            el.innerText = '';
+        }
+
+        async function sendCode() {
+            clearError();
+            const phone = document.getElementById('phone').value.trim();
+            if (!/^1\d{10}$/.test(phone)) { showError('请输入有效的 11 位手机号'); return; }
+            document.getElementById('btn-send-code').disabled = true;
+            try {
+                const res = await fetch('/.netlify/functions/send-sms', {
+                    method: 'POST', headers: {'Content-Type':'application/json'},
+                    body: JSON.stringify({ phone })
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error || '发送失败');
+                alert('验证码已发送（测试模式会弹出或返回验证码）');
+                phoneForSession = phone;
+            } catch (err) {
+                showError(err.message);
+            } finally {
+                setTimeout(()=>{document.getElementById('btn-send-code').disabled=false;}, 60000);
+            }
+        }
+
+        async function verifyAndEnter() {
+            clearError();
+            const phone = document.getElementById('phone').value.trim();
+            const code = document.getElementById('sms-code').value.trim();
+            if (!phone || !code) { showError('请输入手机号与验证码'); return; }
+            try {
+                const res = await fetch('/.netlify/functions/verify-code', {
+                    method: 'POST', headers: {'Content-Type':'application/json'},
+                    body: JSON.stringify({ phone, code })
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error || '验证失败');
+                sessionToken = data.token;
+                phoneForSession = phone;
+                enterMain(phone);
+            } catch (err) {
+                showError(err.message);
+            }
+        }
+
+        function enterMain(phone) {
+            const loginSec = document.getElementById('login-section');
+            const mainSec = document.getElementById('main-section');
+            loginSec.style.opacity = '0';
+            setTimeout(() => {
+                loginSec.style.display = 'none';
+                mainSec.style.display = 'block';
+                document.getElementById('welcome-msg').innerText = `你好，${phone}！请选择产品并提交申请。`;
+            }, 300);
+        }
+
+        function updateProduct(i) {
+            const val = document.getElementById('select'+i).value;
+            document.getElementById('count'+i).innerText = '已选: ' + val;
+        }
+
+        async function submitApplication() {
+            clearError();
+            if (!sessionToken || !phoneForSession) { showError('请先登录'); return; }
+            const s1 = Number(document.getElementById('select1').value);
+            const s2 = Number(document.getElementById('select2').value);
+            const s3 = Number(document.getElementById('select3').value);
+            if ((s1 + s2 + s3) === 0) { showError('请至少选择一个产品数量为 1'); return; }
+            try {
+                const res = await fetch('/.netlify/functions/submit', {
+                    method: 'POST', headers: {'Content-Type':'application/json'},
+                    body: JSON.stringify({ token: sessionToken, phone: phoneForSession, products: {s1,s2,s3} })
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error || '提交失败');
+                alert('提交成功，感谢您的申请');
+            } catch (err) {
+                showError(err.message);
+            }
+        }
+
+        // 将提交按钮加入页面底部
+        const submitBar = document.createElement('div');
+        submitBar.className = 'submit-bar';
+        submitBar.innerHTML = '<button class="login-btn" onclick="submitApplication()">提交申请</button>';
+        document.querySelector('.container').appendChild(submitBar);
+    </script>
+</body>
+</html>

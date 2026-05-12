@@ -1,0 +1,8 @@
+{
+  "name": "pj_demo",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "qcloudsms_js": "^1.3.1"
+  }
+}
